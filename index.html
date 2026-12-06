@@ -222,6 +222,7 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px}
 /* ===== البيانات: link = رابط المنشور من Teams (فارغ = يفتح القناة) · featured:true = منشور مميز ===== */
 const CHANNEL="https://teams.microsoft.com/l/channel/19%3Afbebbc2b81b94cecb4e8671863dd4087%40thread.tacv2/7.%20%D9%81%D8%B6%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA?groupId=3fb9cda1-b569-4a4e-80ee-dee38dc76180&tenantId=c7928542-1e64-4821-a662-1e0653fc9009";
 const CATS={
+ "إعلانات":{label:"إعلانات",icon:"announce",color:"#0E5A8A",tint:"#E6F0F7"},
  "قضية للنقاش":{label:"قضايا النقاش",icon:"discuss",color:"#8E4A57",tint:"#F6ECEE"},
  "حلول تربوية":{label:"حلول تربوية",icon:"solution",color:"#1F6E7A",tint:"#E7F2F3"},
  "استراتيجيات":{label:"استراتيجيات",icon:"strategy",color:"#5B4B9A",tint:"#EFECF7"},
@@ -230,8 +231,12 @@ const CATS={
  "المعلم":{label:"المعلم",icon:"teacher",color:"#3D7650",tint:"#EAF3EC"}
 };
 const POSTS=[
+ {title:"منشور تعريفي بقناة فضاء الرياضيات",author:"انتصار مصطفى",date:"9 يوليو 2026",iso:"2026-07-09a",cat:"إعلانات",img:"intro.jpg",link:"",featured:false},
+ {title:"زاوية محاور الرياضيات: (معلم الرياضيات المحبوب) _ حالة للنقاش",author:"انتصار مصطفى",date:"9 يوليو 2026",iso:"2026-07-09b",cat:"قضية للنقاش",img:"beloved.jpg",link:"",featured:false},
  {title:"بين المتعة والغاية… أين يقف تدريس الرياضيات؟",author:"نوال ريان",date:"26 يوليو 2026",iso:"2026-07-26",cat:"قضية للنقاش",img:"balance.jpg",link:"",featured:false},
+ {title:"توزيع الطلبة أم توزيع فرص التعلم؟",author:"نوال ريان",date:"30 يوليو 2026",iso:"2026-07-30",cat:"قضية للنقاش",img:"groups.jpg",link:"",featured:false},
  {title:"حلول تربوية | موقف حقيقي: كيف نصل لكل طالب؟",author:"انتصار مصطفى",date:"4 أغسطس 2026",iso:"2026-08-04",cat:"حلول تربوية",img:"reach.jpg",link:"",featured:false},
+ {title:"الرياضيات خارج كتاب الرياضيات… هل يراها طلبتنا؟",author:"نوال ريان",date:"7 أغسطس 2026",iso:"2026-08-07",cat:"قضية للنقاش",img:"outside.jpg",link:"",featured:false},
  {title:"الخطط العلاجية في الرياضيات: علاج فعلي أم جهد توثيقي؟",author:"انتصار مصطفى",date:"2 أكتوبر 2026",iso:"2026-10-02",cat:"قضية للنقاش",img:"remedial.jpg",link:"",featured:false},
  {title:"نموذج فراير (Frayer Model) لتدريس المفاهيم",author:"انتصار مصطفى",date:"9 أكتوبر 2026",iso:"2026-10-09",cat:"استراتيجيات",img:"frayer.jpg",link:"",featured:false},
  {title:"مساعد الرياضيات في OneNote",author:"انتصار مصطفى",date:"16 أكتوبر 2026",iso:"2026-10-16",cat:"أفكار رقمية",img:"onenote.jpg",link:"",featured:false},
@@ -249,6 +254,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 $$('img[src$=".png"]').forEach(i=>i.onerror=()=>i.style.display="none");
 const IC={all:'<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>',
+announce:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M18.5 6.5a7 7 0 0 1 0 11"/>',
 discuss:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8A2.5 2.5 0 0 1 17 6.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-4 3v-3.2A2.5 2.5 0 0 1 4 11.5z"/>',
 solution:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.7L9.4 16h5.2l.1-.5c.1-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/>',
 strategy:'<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M12 3.5v17M3.5 12h17"/><ellipse cx="12" cy="12" rx="4" ry="2.6"/>',
@@ -279,13 +285,13 @@ const sync=()=>$$(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ca
 $("#spot").innerHTML=`<div class="head"><div><span class="kicker">${isF?"منشور مميز":"أحدث ما نُشر"}</span><h2>${isF?"من مختارات الفضاء":"جديد فضاء الرياضيات"}</h2></div></div>
 <article class="feature reveal" style="--c:${c.color};--tint:${c.tint}"><div class="feature__media"><img src="${p.img}" alt="${esc(p.title)}" width="960" height="640"></div>
 <div class="feature__body"><span class="badge">${icon(c.icon)}${esc(p.cat)}</span><h3>${esc(p.title)}</h3>
-<div class="meta" style="border:0;padding:0"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${esc(p.author)}</strong><time datetime="${p.iso}">${esc(p.date)}</time></span></div>
+<div class="meta" style="border:0;padding:0"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${esc(p.author)}</strong><time>${esc(p.date)}</time></span></div>
 <a class="btn btn--primary btn--lg" href="${esc(link(p))}" target="_blank" rel="noopener">قراءة المنشور ${arrow}</a></div></article>`})();
 
 function card(p){const c=CATS[p.cat];return `<article class="card reveal" style="--c:${c.color};--tint:${c.tint}">
 <div class="card__media"><img src="${p.img}" alt="${esc(p.title)}" width="960" height="640" loading="lazy" decoding="async"><span class="badge">${icon(c.icon)}${esc(p.cat)}</span></div>
 <div class="card__body"><h3 class="card__title">${hl(p.title,S.q)}</h3>
-<div class="meta"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${hl(p.author,S.q)}</strong><time datetime="${p.iso}">${esc(p.date)}</time></span></div>
+<div class="meta"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${hl(p.author,S.q)}</strong><time>${esc(p.date)}</time></span></div>
 <a class="read" href="${esc(link(p))}" target="_blank" rel="noopener" aria-label="قراءة المنشور: ${esc(p.title)}">قراءة المنشور ${arrow}</a></div></article>`}
 
 let io=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08}):null;
