@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فضاء الرياضيات | مجتمع تعلّم مهني لمعلمي الرياضيات</title>
+<meta name="description" content="فضاء الرياضيات: مجتمع تعلم مهني لمعلمي الرياضيات في برنامج التعليم بالأونروا ضمن مبادرة تمكين.">
+<meta name="theme-color" content="#0B3A5C">
+<link rel="icon" type="image/png" href="tamkeen.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b9:#072A44;--b8:#0B3A5C;--b7:#0E4C78;--b6:#0D6AA8;--b5:#0078C8;--b05:#F2F8FC;--ink:#14243A;--ink2:#3A4A5E;--muted:#5B6878;--line:#E1E7EE;--line2:#EDF1F5;--canvas:#F5F7FA;--s1:0 1px 2px rgba(16,36,62,.06),0 1px 3px rgba(16,36,62,.05);--s2:0 2px 6px rgba(16,36,62,.06),0 8px 24px rgba(16,36,62,.07);--s3:0 6px 16px rgba(16,36,62,.08),0 18px 40px rgba(16,36,62,.10);--ease:cubic-bezier(.2,.7,.2,1);--t:220ms;--hh:64px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 16px)}
+body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}
+.container{width:100%;max-width:1200px;margin-inline:auto;padding-inline:16px}
+[hidden]{display:none!important}.muted{color:var(--muted)}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #005FB8;outline-offset:2px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--b8);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}.skip:focus{top:12px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid transparent;background:transparent;font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;white-space:nowrap;transition:all var(--t) var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}.btn--lg{min-height:50px;padding:0 22px;font-size:1rem;border-radius:12px}
+.btn--primary{background:var(--b5);color:#fff}.btn--primary:hover{background:var(--b6)}
+.btn--ghost{color:#fff;border-color:rgba(255,255,255,.55)}.btn--ghost:hover{background:rgba(255,255,255,.12)}
+.btn--soft{background:var(--canvas);color:var(--ink2);border-color:var(--line)}.btn--soft:hover{background:var(--b05);color:var(--b7)}
+.btn--teams{background:#4B53BC;color:#fff;width:44px;padding:0}.btn--teams:hover{background:#3D44A3}.btn--teams span{display:none}
+.btn--icon{width:44px;padding:0;color:var(--ink2);border-color:var(--line);background:#fff}.btn--icon:hover{color:var(--b6);background:var(--b05)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:all var(--t) var(--ease)}
+.topbar.is-scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(16,36,62,.06)}
+.topbar__in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--hh)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.brand__logos{display:flex;align-items:center;gap:8px;flex:none}.brand__logos img{width:36px;height:36px;object-fit:contain;border-radius:8px}
+.brand__sep{width:1px;height:26px;background:var(--line)}
+.brand__text{display:flex;flex-direction:column;line-height:1.25}.brand__text strong{font-weight:800;color:var(--b8)}.brand__text small{font-size:.72rem;color:var(--muted);font-weight:600}
+.actions{display:flex;gap:8px}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 400px at 85% -10%,rgba(255,255,255,.10),transparent 60%),linear-gradient(160deg,var(--b7),var(--b8) 55%,var(--b9));padding:40px 0 88px}
+.hero__in{position:relative;display:grid;gap:28px}
+.eyebrow{display:inline-flex;font-size:.8rem;font-weight:700;color:#CFE6F7;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,7vw,3.25rem);font-weight:800;line-height:1.2;margin-bottom:12px}
+.lead{font-size:clamp(1rem,2.6vw,1.15rem);color:#DCEBF6;max-width:620px;line-height:1.9}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.panel{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+.panel__logos{display:flex;gap:10px;flex:none}.panel__logos img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;flex:1;text-align:center}
+.stat{display:flex;flex-direction:column-reverse}.stat dt{font-size:.78rem;color:#CFE2F1;font-weight:600}.stat dd{margin:0;font-size:1.6rem;font-weight:800;line-height:1.2}
+.deco{position:absolute;pointer-events:none}
+.d1{width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.08);top:-90px;left:-70px}
+.d2{width:140px;height:140px;border-radius:50%;border:1px dashed rgba(255,255,255,.10);bottom:40px;left:18%}
+.d3{width:0;height:0;border-inline:60px solid transparent;border-bottom:104px solid rgba(255,255,255,.035);top:30px;left:42%;transform:rotate(14deg)}
+.d4{width:280px;height:180px;bottom:-20px;right:-40px;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.tw{position:relative;z-index:5;margin-top:-56px}
+.toolbar{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--s3)}
+.search{position:relative;display:flex;align-items:center}
+.search__ic{position:absolute;inset-inline-start:14px;color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:50px;padding:0 46px;border-radius:12px;border:1px solid var(--line);background:var(--canvas);font-size:1rem;outline:none;transition:all var(--t) var(--ease)}
+.search input:focus{background:#fff;border-color:var(--b5);box-shadow:0 0 0 3px rgba(0,120,200,.15)}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;inset-inline-end:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.side{display:flex;gap:8px}
+.select{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2)}
+.select select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-weight:700;font-size:.92rem;width:100%;min-height:42px;cursor:pointer;outline:none}
+.chips{display:flex;gap:8px;margin-top:14px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{--c:var(--b6);--tint:var(--b05);display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 14px 0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-weight:700;font-size:.88rem;cursor:pointer;box-shadow:var(--s1);transition:all var(--t) var(--ease)}
+.chip__ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--c)}.chip__ic .ic{width:16px;height:16px}
+.chip__n{font-size:.75rem;color:var(--muted);background:var(--line2);border-radius:999px;padding:0 8px;min-width:24px;text-align:center}
+.chip:hover{border-color:var(--c);color:var(--c)}
+.chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.chip[aria-pressed="true"] .chip__ic,.chip[aria-pressed="true"] .chip__n{background:rgba(255,255,255,.2);color:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:18px}
+.head h2{font-size:clamp(1.3rem,3.6vw,1.6rem);font-weight:800;color:var(--b8);line-height:1.4}
+.count{font-size:.9rem;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:var(--b6)}.kicker::before{content:"";width:18px;height:2px;background:currentColor}
+.spot{margin-top:32px}
+.feature{display:grid;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--s2)}
+.feature__media{aspect-ratio:3/2;overflow:hidden}.feature__media img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}
+.feature:hover .feature__media img{transform:scale(1.03)}
+.feature__body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.feature__body h3{font-size:clamp(1.2rem,3.6vw,1.6rem);font-weight:800;line-height:1.55}
+.feature__body .btn{align-self:flex-start}
+.library{margin:40px auto 64px;outline:none}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{--c:var(--b6);--tint:var(--b05);position:relative;display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--s1);transition:all var(--t) var(--ease)}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--s3)}
+.card__media{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--tint)}
+.card__media img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}.card:hover .card__media img{transform:scale(1.04)}
+.badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-size:.78rem;font-weight:800;line-height:1;color:var(--c);background:var(--tint);padding:6px 10px;border-radius:999px}
+.badge .ic{width:14px;height:14px}
+.card__media .badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.95);box-shadow:var(--s1)}
+.card__body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;gap:14px}
+.card__title{font-size:1.06rem;font-weight:800;line-height:1.7;flex:1}
+.meta{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line2)}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;color:var(--c);background:var(--tint)}
+.who{display:flex;flex-direction:column;line-height:1.4}.who strong{font-size:.9rem;color:var(--ink2)}.who time{font-size:.8rem;color:var(--muted)}
+.read{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;font-weight:800;font-size:.9rem;text-decoration:none;color:var(--b7);background:var(--b05);border:1px solid #D3E5F4;transition:all var(--t) var(--ease)}
+.read::after{content:"";position:absolute;inset:0;z-index:2}
+.card:hover .read{background:var(--b5);color:#fff}
+.empty{text-align:center;padding:48px 20px;background:#fff;border:1px dashed #CBD6E2;border-radius:16px}
+.empty h3{font-weight:800}.empty p{color:var(--muted);margin-bottom:16px}
+mark{background:#FFF1B8;color:inherit;border-radius:3px}
+.footer{background:#fff;border-top:1px solid var(--line)}
+.footer__in{display:grid;gap:24px;padding-block:32px 20px}
+.fbrand{display:flex;gap:16px;align-items:flex-start}.flogos{display:flex;gap:8px;flex:none}.flogos img{width:44px;height:44px;object-fit:contain;border-radius:8px}
+.fbrand strong{display:block;font-weight:800;color:var(--b8)}.fbrand p{color:var(--muted);font-size:.92rem;max-width:560px}
+.fmeta{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--ink2);font-weight:600}
+.fmeta li{display:flex;align-items:center;gap:8px}.fmeta li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--b5)}
+.fmeta a{color:var(--b6);font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.fnote{border-top:1px solid var(--line2);padding-block:14px 24px;font-size:.8rem;color:var(--muted)}
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:var(--b8);box-shadow:var(--s3);opacity:0;pointer-events:none;transform:translateY(12px);transition:all var(--t) var(--ease)}
+.fab.on{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 500ms var(--ease),transform 500ms var(--ease)}.reveal.in{opacity:1;transform:none}
+@media(min-width:480px){.btn--teams{width:auto;padding:0 14px}.btn--teams span{display:inline}}
+@media(min-width:640px){.container{padding-inline:24px}.grid{grid-template-columns:repeat(2,1fr);gap:20px}.toolbar{grid-template-columns:1fr auto;align-items:center}.select{flex:none;min-width:170px}.footer__in{grid-template-columns:1.6fr 1fr}}
+@media(min-width:860px){:root{--hh:72px}.hero{padding:56px 0 104px}.hero__in{grid-template-columns:1.4fr 1fr;align-items:center;gap:40px}.panel{flex-direction:column;align-items:stretch;padding:24px;gap:20px}.panel__logos{justify-content:center;gap:16px}.panel__logos img{width:72px;height:72px;border-radius:16px}.stats{border-top:1px solid rgba(255,255,255,.14);padding-top:18px}.stat dd{font-size:2rem}.chips{flex-wrap:wrap}.feature{grid-template-columns:1.15fr 1fr}.feature__media{aspect-ratio:auto;min-height:320px}.feature__body{padding:32px;justify-content:center}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr);gap:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#library">تخطَّ إلى المنشورات</a>
+
+<header class="topbar" id="top">
+  <div class="container topbar__in">
+    <a class="brand" href="#top">
+      <span class="brand__logos">
+        <img src="unrwa.png" alt="شعار الأونروا" width="36" height="36">
+        <span class="brand__sep"></span>
+        <img src="tamkeen.png" alt="شعار مبادرة تمكين" width="36" height="36">
+      </span>
+      <span class="brand__text"><strong>فضاء الرياضيات</strong><small>برنامج التعليم · الأونروا</small></span>
+    </a>
+    <nav class="actions">
+      <a class="btn btn--teams" data-channel target="_blank" rel="noopener" aria-label="قناة Teams">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h4M10 8v5"/><circle cx="18" cy="5.5" r="1.8"/></svg><span>قناة Teams</span>
+      </a>
+      <button class="btn btn--icon" type="button" data-top aria-label="العودة إلى الأعلى"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="deco d1"></span><span class="deco d2"></span><span class="deco d3"></span><span class="deco d4"></span>
+    <div class="container hero__in">
+      <div>
+        <p class="eyebrow">برنامج التعليم في الأونروا · مبادرة تمكين</p>
+        <h1>فضاء الرياضيات</h1>
+        <p class="lead">مجتمع تعلم مهني لمعلمي الرياضيات، لتبادل الخبرات واستكشاف الأفكار والأدوات الرقمية وتطوير الممارسات التعليمية.</p>
+        <div class="cta">
+          <a class="btn btn--primary btn--lg" href="#library">استكشف المنشورات <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn--ghost btn--lg" data-channel target="_blank" rel="noopener">زيارة القناة</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <div class="panel__logos"><img src="unrwa.png" alt="شعار الأونروا"><img src="tamkeen.png" alt="شعار مبادرة تمكين"></div>
+        <dl class="stats">
+          <div class="stat"><dt>منشورات</dt><dd data-stat="posts">0</dd></div>
+          <div class="stat"><dt>محاور</dt><dd data-stat="cats">0</dd></div>
+          <div class="stat"><dt>كاتبات</dt><dd data-stat="authors">0</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tw">
+    <div class="container">
+      <div class="toolbar" role="search">
+        <div class="search">
+          <svg class="ic search__ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <label class="sr-only" for="q">ابحث في المنشورات</label>
+          <input id="q" type="search" placeholder="ابحث عن منشور أو كاتبة أو تصنيف…" autocomplete="off">
+          <button class="clear" id="clearQ" type="button" aria-label="مسح" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="side">
+          <label class="select"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>
+            <select id="sort" aria-label="الترتيب"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option></select>
+          </label>
+          <button class="btn btn--soft" id="reset" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>إعادة الضبط</button>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
+    </div>
+  </section>
+
+  <section class="spot container" id="spot"></section>
+
+  <section class="library container" id="library" tabindex="-1">
+    <div class="head">
+      <div><h2>مكتبة المنشورات</h2><p class="muted">قضايا ونقاشات واستراتيجيات وأفكار رقمية من مجتمع معلمي الرياضيات.</p></div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>لا توجد منشورات مطابقة</h3>
+      <p>جرّب كلمات بحث أخرى أو اختر تصنيفًا مختلفًا.</p>
+      <button class="btn btn--primary" type="button" data-reset>عرض جميع المنشورات</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__in">
+    <div class="fbrand">
+      <div class="flogos"><img src="unrwa.png" alt="شعار الأونروا" loading="lazy"><img src="tamkeen.png" alt="شعار مبادرة تمكين" loading="lazy"></div>
+      <div><strong>فضاء الرياضيات</strong><p>مجتمع تعلم مهني يجمع معلمي الرياضيات لتبادل الخبرات، ومناقشة قضايا التعلم الصفي، واستكشاف الأدوات الرقمية في تعليم الرياضيات.</p></div>
+    </div>
+    <ul class="fmeta">
+      <li>برنامج التعليم في الأونروا</li>
+      <li>مبادرة تمكين</li>
+      <li><a data-channel target="_blank" rel="noopener">قناة فضاء الرياضيات على Microsoft Teams</a></li>
+    </ul>
+  </div>
+  <div class="container fnote">الرسومات التوضيحية للمنشورات مُولّدة بواسطة Microsoft Copilot.</div>
+</footer>
+
+<button class="fab" type="button" data-top aria-label="العودة إلى الأعلى"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script>
+/* ===== البيانات: link = رابط المنشور من Teams (فارغ = يفتح القناة) · featured:true = منشور مميز ===== */
+const CHANNEL="https://teams.microsoft.com/l/channel/19%3Afbebbc2b81b94cecb4e8671863dd4087%40thread.tacv2/7.%20%D9%81%D8%B6%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA?groupId=3fb9cda1-b569-4a4e-80ee-dee38dc76180&tenantId=c7928542-1e64-4821-a662-1e0653fc9009";
+const CATS={
+ "قضية للنقاش":{label:"قضايا النقاش",icon:"discuss",color:"#8E4A57",tint:"#F6ECEE"},
+ "حلول تربوية":{label:"حلول تربوية",icon:"solution",color:"#1F6E7A",tint:"#E7F2F3"},
+ "استراتيجيات":{label:"استراتيجيات",icon:"strategy",color:"#5B4B9A",tint:"#EFECF7"},
+ "أفكار رقمية":{label:"أفكار رقمية",icon:"digital",color:"#1C5FA8",tint:"#E8F0FA"},
+ "إثراء":{label:"إثراء",icon:"enrich",color:"#8A5A16",tint:"#F7F0E4"},
+ "المعلم":{label:"المعلم",icon:"teacher",color:"#3D7650",tint:"#EAF3EC"}
+};
+const POSTS=[
+ {title:"بين المتعة والغاية… أين يقف تدريس الرياضيات؟",author:"نوال ريان",date:"26 يوليو 2026",iso:"2026-07-26",cat:"قضية للنقاش",img:"balance.jpg",link:"",featured:false},
+ {title:"حلول تربوية | موقف حقيقي: كيف نصل لكل طالب؟",author:"انتصار مصطفى",date:"4 أغسطس 2026",iso:"2026-08-04",cat:"حلول تربوية",img:"reach.jpg",link:"",featured:false},
+ {title:"الخطط العلاجية في الرياضيات: علاج فعلي أم جهد توثيقي؟",author:"انتصار مصطفى",date:"2 أكتوبر 2026",iso:"2026-10-02",cat:"قضية للنقاش",img:"remedial.jpg",link:"",featured:false},
+ {title:"نموذج فراير (Frayer Model) لتدريس المفاهيم",author:"انتصار مصطفى",date:"9 أكتوبر 2026",iso:"2026-10-09",cat:"استراتيجيات",img:"frayer.jpg",link:"",featured:false},
+ {title:"مساعد الرياضيات في OneNote",author:"انتصار مصطفى",date:"16 أكتوبر 2026",iso:"2026-10-16",cat:"أفكار رقمية",img:"onenote.jpg",link:"",featured:false},
+ {title:"للرياضيات تاريخ يروي حكاية الإنسان",author:"نوال ريان",date:"20 أكتوبر 2026",iso:"2026-10-20",cat:"إثراء",img:"history.jpg",link:"",featured:false},
+ {title:"الصحة النفسية لمعلمي الرياضيات والوقاية من الاستنزاف",author:"انتصار مصطفى",date:"23 أكتوبر 2026",iso:"2026-10-23",cat:"المعلم",img:"wellbeing.jpg",link:"",featured:false},
+ {title:"عندما يفهم الطالب أثناء الشرح ويعجز عن الحل بمفرده",author:"نوال ريان",date:"7 نوفمبر 2026",iso:"2026-11-07",cat:"قضية للنقاش",img:"thinking.jpg",link:"",featured:false},
+ {title:"هل المشكلة في الرياضيات أم في قراءة المسألة؟",author:"نوال ريان",date:"14 نوفمبر 2026",iso:"2026-11-14",cat:"قضية للنقاش",img:"reading.jpg",link:"",featured:false},
+ {title:"هل تفكر الآلة بدلًا منا؟",author:"نوال ريان",date:"27 نوفمبر 2026",iso:"2026-11-27",cat:"أفكار رقمية",img:"ai.jpg",link:"",featured:false},
+ {title:"هل يمكن أن نقيس المهارات الرياضية إلكترونيًا؟",author:"انتصار مصطفى",date:"4 ديسمبر 2026",iso:"2026-12-04",cat:"أفكار رقمية",img:"assessment.jpg",link:"",featured:false}
+];
+
+/* ===== المنطق ===== */
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$$('img[src$=".png"]').forEach(i=>i.onerror=()=>i.style.display="none");
+const IC={all:'<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>',
+discuss:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8A2.5 2.5 0 0 1 17 6.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-4 3v-3.2A2.5 2.5 0 0 1 4 11.5z"/>',
+solution:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.7L9.4 16h5.2l.1-.5c.1-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/>',
+strategy:'<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M12 3.5v17M3.5 12h17"/><ellipse cx="12" cy="12" rx="4" ry="2.6"/>',
+digital:'<rect x="4" y="3.5" width="16" height="12" rx="2"/><path d="M8 20h8M12 15.5V20M8.5 11l2-2.5 2 1.5 3-3.5"/>',
+enrich:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+teacher:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-6 7-6s6.4 2.4 7 6"/>'};
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24">${IC[k]||""}</svg>`;
+const arrow='<svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const lbl=n=>n==1?"منشور واحد":n==2?"منشوران":(n>=3&&n<=10)?`${ar(n)} منشورات`:`${ar(n)} منشورًا`;
+function hl(t,q){if(!q)return esc(t);let s="",m=[];for(let i=0;i<t.length;i++){for(const ch of (t[i]===" "?" ":norm(t[i]))){s+=ch;m.push(i)}}const nq=norm(q),a=s.indexOf(nq);if(a<0||!nq)return esc(t);const st=m[a],en=m[a+nq.length-1]+1;return esc(t.slice(0,st))+"<mark>"+esc(t.slice(st,en))+"</mark>"+esc(t.slice(en))}
+const S={cat:"all",q:"",sort:"new"};
+const link=p=>p.link||CHANNEL;
+$$("[data-channel]").forEach(a=>a.href=CHANNEL);
+
+const SV={posts:POSTS.length,cats:new Set(POSTS.map(p=>p.cat)).size,authors:new Set(POSTS.map(p=>p.author)).size};
+$$("[data-stat]").forEach(el=>{const T=SV[el.dataset.stat];if(RM){el.textContent=ar(T);return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/900);el.textContent=ar(Math.round(T*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+
+const chips=$("#chips");
+function chip(key,label,ic,c,count){const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.cat=key;b.setAttribute("aria-pressed",S.cat===key);if(c){b.style.setProperty("--c",c.color);b.style.setProperty("--tint",c.tint)}b.innerHTML=`<span class="chip__ic">${icon(ic)}</span><span>${esc(label)}</span><span class="chip__n">${ar(count)}</span>`;b.onclick=()=>{S.cat=key;sync();render()};chips.appendChild(b)}
+chip("all","الكل","all",null,POSTS.length);
+Object.keys(CATS).filter(k=>POSTS.some(p=>p.cat===k)).forEach(k=>chip(k,CATS[k].label,CATS[k].icon,CATS[k],POSTS.filter(p=>p.cat===k).length));
+const sync=()=>$$(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===S.cat));
+
+(function(){const f=POSTS.filter(p=>p.featured),isF=f.length>0,p=isF?f[0]:[...POSTS].sort((a,b)=>b.iso.localeCompare(a.iso))[0],c=CATS[p.cat];
+$("#spot").innerHTML=`<div class="head"><div><span class="kicker">${isF?"منشور مميز":"أحدث ما نُشر"}</span><h2>${isF?"من مختارات الفضاء":"جديد فضاء الرياضيات"}</h2></div></div>
+<article class="feature reveal" style="--c:${c.color};--tint:${c.tint}"><div class="feature__media"><img src="${p.img}" alt="${esc(p.title)}" width="960" height="640"></div>
+<div class="feature__body"><span class="badge">${icon(c.icon)}${esc(p.cat)}</span><h3>${esc(p.title)}</h3>
+<div class="meta" style="border:0;padding:0"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${esc(p.author)}</strong><time datetime="${p.iso}">${esc(p.date)}</time></span></div>
+<a class="btn btn--primary btn--lg" href="${esc(link(p))}" target="_blank" rel="noopener">قراءة المنشور ${arrow}</a></div></article>`})();
+
+function card(p){const c=CATS[p.cat];return `<article class="card reveal" style="--c:${c.color};--tint:${c.tint}">
+<div class="card__media"><img src="${p.img}" alt="${esc(p.title)}" width="960" height="640" loading="lazy" decoding="async"><span class="badge">${icon(c.icon)}${esc(p.cat)}</span></div>
+<div class="card__body"><h3 class="card__title">${hl(p.title,S.q)}</h3>
+<div class="meta"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${hl(p.author,S.q)}</strong><time datetime="${p.iso}">${esc(p.date)}</time></span></div>
+<a class="read" href="${esc(link(p))}" target="_blank" rel="noopener" aria-label="قراءة المنشور: ${esc(p.title)}">قراءة المنشور ${arrow}</a></div></article>`}
+
+let io=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08}):null;
+const reveal=()=>$$(".reveal:not(.in)").forEach((el,i)=>{if(!io)return el.classList.add("in");el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+
+function render(){const nq=norm(S.q);
+const L=POSTS.filter(p=>S.cat==="all"||p.cat===S.cat).filter(p=>!nq||norm([p.title,p.author,p.cat,CATS[p.cat].label].join(" ")).includes(nq)).sort((a,b)=>S.sort==="new"?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
+$("#grid").innerHTML=L.map(card).join("");$("#empty").hidden=L.length>0;
+const F=!!(S.q||S.cat!=="all");
+$("#count").textContent=F?(L.length?`${lbl(L.length)} من أصل ${ar(POSTS.length)}`:"لا توجد نتائج"):lbl(POSTS.length);
+$("#spot").hidden=F;reveal()}
+
+const q=$("#q"),cq=$("#clearQ");let tid;
+q.oninput=()=>{clearTimeout(tid);cq.hidden=!q.value;tid=setTimeout(()=>{S.q=q.value.trim();render()},120)};
+cq.onclick=()=>{q.value="";cq.hidden=true;S.q="";render();q.focus()};
+$("#sort").onchange=e=>{S.sort=e.target.value;render()};
+const reset=()=>{S.cat="all";S.q="";S.sort="new";q.value="";cq.hidden=true;$("#sort").value="new";sync();render()};
+$("#reset").onclick=reset;$$("[data-reset]").forEach(b=>b.onclick=reset);
+
+const tb=$(".topbar"),fab=$(".fab");
+addEventListener("scroll",()=>{tb.classList.toggle("is-scrolled",scrollY>8);fab.classList.toggle("on",scrollY>600)},{passive:true});
+$$("[data-top]").forEach(b=>b.onclick=()=>scrollTo({top:0,behavior:RM?"auto":"smooth"}));
+render();
+})();
+</script>
+</body>
+</html>
