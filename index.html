@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>فضاء الرياضيات | مجتمع تعلّم مهني لمعلمي الرياضيات</title>
+  <meta name="description" content="فضاء الرياضيات: مجتمع تعلم مهني لمعلمي الرياضيات في برنامج التعليم بالأونروا ضمن مبادرة تمكين.">
+  <meta name="theme-color" content="#0B3A5C">
+  <link rel="icon" type="image/png" href="assets/logos/tamkeen.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#library">تخطَّ إلى المنشورات</a>
+
+  <!-- ============ شريط التنقل ============ -->
+  <header class="topbar" id="top">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top" aria-label="فضاء الرياضيات — الصفحة الرئيسية">
+        <span class="brand__logos">
+          <img src="assets/logos/unrwa.png" alt="شعار الأونروا" width="40" height="40">
+          <span class="brand__sep" aria-hidden="true"></span>
+          <img src="assets/logos/tamkeen.png" alt="شعار مبادرة تمكين" width="40" height="40">
+        </span>
+        <span class="brand__text">
+          <strong>فضاء الرياضيات</strong>
+          <small>برنامج التعليم · الأونروا</small>
+        </span>
+      </a>
+      <nav class="topbar__actions" aria-label="إجراءات سريعة">
+        <a class="btn btn--teams" data-channel target="_blank" rel="noopener">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h4M10 8v5"/><path d="M16 9h2.5A1.5 1.5 0 0 1 20 10.5V15a4 4 0 0 1-4 4h0a4 4 0 0 1-3.7-2.5"/><circle cx="18" cy="5.5" r="1.8"/></svg>
+          <span>قناة Teams</span>
+        </a>
+        <button class="btn btn--icon" type="button" data-to-top aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ القسم التعريفي ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__deco" aria-hidden="true">
+        <span class="deco deco--circle"></span>
+        <span class="deco deco--ring"></span>
+        <span class="deco deco--tri"></span>
+        <span class="deco deco--grid"></span>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow">برنامج التعليم في الأونروا · مبادرة تمكين</p>
+          <h1 id="hero-title">فضاء الرياضيات</h1>
+          <p class="hero__lead">مجتمع تعلم مهني لمعلمي الرياضيات، لتبادل الخبرات واستكشاف الأفكار والأدوات الرقمية وتطوير الممارسات التعليمية.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#library">
+              <span>استكشف المنشورات</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" data-channel target="_blank" rel="noopener">زيارة القناة</a>
+          </div>
+        </div>
+        <aside class="hero__panel" aria-label="إحصائيات المجتمع">
+          <div class="hero__logos">
+            <img src="assets/logos/unrwa.png" alt="شعار الأونروا" width="64" height="64">
+            <img src="assets/logos/tamkeen.png" alt="شعار مبادرة تمكين" width="64" height="64">
+          </div>
+          <dl class="stats">
+            <div class="stat"><dt>منشورات</dt><dd data-stat="posts">0</dd></div>
+            <div class="stat"><dt>محاور</dt><dd data-stat="cats">0</dd></div>
+            <div class="stat"><dt>كاتبات</dt><dd data-stat="authors">0</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ البحث والتصنيفات ============ -->
+    <section class="toolbar-wrap" aria-label="البحث والتصفية">
+      <div class="container">
+        <div class="toolbar" role="search">
+          <div class="search">
+            <svg class="ic search__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+            <label class="sr-only" for="q">ابحث في المنشورات</label>
+            <input id="q" type="search" placeholder="ابحث عن منشور أو كاتبة أو تصنيف…" autocomplete="off">
+            <button class="search__clear" type="button" id="clearQ" aria-label="مسح نص البحث" hidden>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="toolbar__side">
+            <label class="select">
+              <span class="sr-only">ترتيب المنشورات</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>
+              <select id="sort">
+                <option value="new">الأحدث أولًا</option>
+                <option value="old">الأقدم أولًا</option>
+              </select>
+            </label>
+            <button class="btn btn--soft" type="button" id="reset">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+              <span>إعادة الضبط</span>
+            </button>
+          </div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف"></div>
+      </div>
+    </section>
+
+    <!-- ============ المنشور المميز / الأحدث ============ -->
+    <section class="spotlight container" id="spotlight" aria-labelledby="spot-title"></section>
+
+    <!-- ============ مكتبة المنشورات ============ -->
+    <section class="library container" id="library" aria-labelledby="lib-title" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 id="lib-title">مكتبة المنشورات</h2>
+          <p class="muted">قضايا ونقاشات واستراتيجيات وأفكار رقمية من مجتمع معلمي الرياضيات.</p>
+        </div>
+        <p class="result-count" id="count" role="status" aria-live="polite"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="m40 40 12 12M22 28h12"/></svg>
+        <h3>لا توجد منشورات مطابقة</h3>
+        <p>جرّب كلمات بحث أخرى أو اختر تصنيفًا مختلفًا.</p>
+        <button class="btn btn--primary" type="button" data-reset>عرض جميع المنشورات</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ التذييل ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logos">
+          <img src="assets/logos/unrwa.png" alt="شعار الأونروا" width="44" height="44" loading="lazy">
+          <img src="assets/logos/tamkeen.png" alt="شعار مبادرة تمكين" width="44" height="44" loading="lazy">
+        </div>
+        <div>
+          <strong>فضاء الرياضيات</strong>
+          <p>مجتمع تعلم مهني يجمع معلمي الرياضيات لتبادل الخبرات، ومناقشة قضايا التعلم الصفي، واستكشاف الأدوات الرقمية في تعليم الرياضيات.</p>
+        </div>
+      </div>
+      <ul class="footer__meta">
+        <li>برنامج التعليم في الأونروا</li>
+        <li>مبادرة تمكين</li>
+        <li><a data-channel target="_blank" rel="noopener">قناة فضاء الرياضيات على Microsoft Teams</a></li>
+      </ul>
+    </div>
+    <div class="container footer__note">
+      <p>شعارا الأونروا وتمكين للاستخدام التعريفي الداخلي. الرسومات التوضيحية للمنشورات مُولّدة بواسطة Microsoft Copilot.</p>
+    </div>
+  </footer>
+
+  <button class="fab-top" type="button" data-to-top aria-label="العودة إلى أعلى الصفحة" hidden>
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
