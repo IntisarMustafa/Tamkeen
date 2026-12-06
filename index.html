@@ -61,7 +61,7 @@ img{max-width:100%;display:block}h1,h2,h3,p{margin:0}button,input,select{font:in
 .search input::-webkit-search-cancel-button{display:none}
 .clear{position:absolute;inset-inline-end:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .side{display:flex;gap:8px}
-.select{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2)}
+.select{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2)}
 .select select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-weight:700;font-size:.92rem;width:100%;min-height:42px;cursor:pointer;outline:none}
 .chips{display:flex;gap:8px;margin-top:14px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{--c:var(--b6);--tint:var(--b05);display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 14px 0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-weight:700;font-size:.88rem;cursor:pointer;box-shadow:var(--s1);transition:all var(--t) var(--ease)}
@@ -104,11 +104,34 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px}
 .fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:var(--b8);box-shadow:var(--s3);opacity:0;pointer-events:none;transform:translateY(12px);transition:all var(--t) var(--ease)}
 .fab.on{opacity:1;pointer-events:auto;transform:none}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity 500ms var(--ease),transform 500ms var(--ease)}.reveal.in{opacity:1;transform:none}
+/* ===== زر تبديل العرض + عرض القائمة ===== */
+.seg{display:flex;flex:none;min-height:46px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.seg__b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;padding:0;border:0;background:transparent;color:var(--ink2);font-weight:700;font-size:.92rem;cursor:pointer;transition:all var(--t) var(--ease);-webkit-tap-highlight-color:transparent}
+.seg__b:hover{background:var(--b05);color:var(--b7)}
+.seg__b[aria-pressed="true"],.seg__b[aria-pressed="true"]:hover{background:var(--b6);color:#fff}
+.seg__b:focus-visible{outline-offset:-3px}.seg__b[aria-pressed="true"]:focus-visible{outline-color:#fff}
+.seg__b span{display:none}
+.btn--sq{flex:none;width:44px;padding:0}.btn__t{display:none}
+.list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--s1)}
+.list.is-new{animation:pop 280ms var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row{--c:var(--b6);--tint:var(--b05)}.row+.row{border-top:1px solid var(--line2)}
+.row__a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"dot title go" ". meta go";column-gap:12px;row-gap:2px;align-items:start;min-height:64px;padding:14px 16px;color:inherit;text-decoration:none;transition:background var(--t) var(--ease);-webkit-tap-highlight-color:transparent}
+.row__a:hover{background:var(--b05)}.row__a:active{background:#E6F0F8}.row__a:focus-visible{outline-offset:-3px}
+.row__dot{grid-area:dot;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--c)}
+.row__title{grid-area:title;font-weight:800;line-height:1.7;transition:color var(--t) var(--ease)}.row__a:hover .row__title{color:var(--b7)}
+.row__meta{grid-area:meta;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:.82rem;line-height:1.6;color:var(--muted)}
+.row__cat{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--c)}.row__cat .ic{display:none;width:14px;height:14px}
+.row__by{font-weight:700;color:var(--ink2)}
+.row__go{grid-area:go;align-self:center;display:flex;color:var(--muted);transition:transform var(--t) var(--ease),color var(--t) var(--ease)}.row__a:hover .row__go{color:var(--b6);transform:translateX(-3px)}
 @media(min-width:480px){.btn--teams{width:auto;padding:0 14px}.btn--teams span{display:inline}}
 @media(min-width:640px){.container{padding-inline:24px}.grid{grid-template-columns:repeat(2,1fr);gap:20px}.toolbar{grid-template-columns:1fr auto;align-items:center}.select{flex:none;min-width:170px}.footer__in{grid-template-columns:1.6fr 1fr}}
 @media(min-width:860px){:root{--hh:72px}.hero{padding:36px 0 88px}.hero__in{grid-template-columns:1.4fr 1fr;align-items:center;gap:40px}.panel{flex-direction:column;align-items:stretch;padding:24px;gap:20px}.panel__logos{justify-content:center;gap:16px}.panel__logos img{width:56px;height:56px;border-radius:12px}.stats{border-top:1px solid rgba(255,255,255,.14);padding-top:18px}.stat dd{font-size:2rem}.chips{flex-wrap:wrap}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr);gap:24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.card:hover{transform:none}}
+@media(max-width:359px){.select>.ic{display:none}}
+@media(min-width:860px){.btn--sq{width:auto;padding:0 16px}.btn__t{display:inline}.seg__b{padding:0 14px}.seg__b span{display:inline}}
+@media(min-width:1024px){.row__a{grid-template-columns:10px minmax(0,1fr) 140px 130px 112px 20px;grid-template-areas:"dot title cat by date go";align-items:center;column-gap:16px;min-height:60px;padding:12px 20px}.row__dot{margin-top:0}.row__meta{display:contents}.row__cat{grid-area:cat;justify-self:start;padding:5px 10px;border-radius:999px;background:var(--tint);font-size:.78rem;line-height:1}.row__cat .ic{display:block}.row__by{grid-area:by;font-size:.88rem}.row__date{grid-area:date;font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}.card:hover{transform:none}}
 </style>
 <!-- Visual in this file was generated with Microsoft Copilot. -->
 </head>
@@ -171,7 +194,11 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px}
           <label class="select"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>
             <select id="sort" aria-label="الترتيب"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option></select>
           </label>
-          <button class="btn btn--soft" id="reset" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>إعادة الضبط</button>
+          <div class="seg" role="group" aria-label="طريقة العرض">
+            <button class="seg__b" type="button" data-view="cards" aria-pressed="true" aria-label="عرض البطاقات" title="عرض البطاقات"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><span>بطاقات</span></button>
+            <button class="seg__b" type="button" data-view="list" aria-pressed="false" aria-label="عرض القائمة" title="عرض القائمة"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h11M20 6h.01M20 12h.01M20 18h.01"/></svg><span>قائمة</span></button>
+          </div>
+          <button class="btn btn--soft btn--sq" id="reset" type="button" aria-label="إعادة الضبط" title="إعادة الضبط"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span class="btn__t">إعادة الضبط</span></button>
         </div>
       </div>
       <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
@@ -184,6 +211,7 @@ mark{background:#FFF1B8;color:inherit;border-radius:3px}
       <p class="count" id="count" role="status" aria-live="polite"></p>
     </div>
     <div class="grid" id="grid"></div>
+    <ul class="list" id="list" role="list" aria-label="قائمة المنشورات" hidden></ul>
     <div class="empty" id="empty" hidden>
       <h3>لا توجد منشورات مطابقة</h3>
       <p>جرّب كلمات بحث أخرى أو اختر تصنيفًا مختلفًا.</p>
@@ -261,7 +289,9 @@ const norm=s=>String(s||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const lbl=n=>n==1?"منشور واحد":n==2?"منشوران":(n>=3&&n<=10)?`${ar(n)} منشورات`:`${ar(n)} منشورًا`;
 function hl(t,q){if(!q)return esc(t);let s="",m=[];for(let i=0;i<t.length;i++){for(const ch of (t[i]===" "?" ":norm(t[i]))){s+=ch;m.push(i)}}const nq=norm(q),a=s.indexOf(nq);if(a<0||!nq)return esc(t);const st=m[a],en=m[a+nq.length-1]+1;return esc(t.slice(0,st))+"<mark>"+esc(t.slice(st,en))+"</mark>"+esc(t.slice(en))}
-const S={cat:"all",q:"",sort:"new"};
+const DEFAULT_VIEW="cards"; /* العرض الافتراضي: "cards" بطاقات أو "list" قائمة */
+const VK="math-space-view";
+const S={cat:"all",q:"",sort:"new",view:DEFAULT_VIEW};
 const link=p=>p.link||CHANNEL;
 $$("[data-channel]").forEach(a=>a.href=CHANNEL);
 
@@ -280,12 +310,15 @@ function card(p){const c=CATS[p.cat];return `<article class="card reveal" style=
 <div class="meta"><span class="avatar">${esc(p.author[0])}</span><span class="who"><strong>${hl(p.author,S.q)}</strong><time>${esc(p.date)}</time></span></div>
 <a class="read" href="${esc(link(p))}" target="_blank" rel="noopener" aria-label="قراءة المنشور: ${esc(p.title)}">قراءة المنشور ${arrow}</a></div></article>`}
 
+function row(p){const c=CATS[p.cat];return `<li class="row" style="--c:${c.color};--tint:${c.tint}"><a class="row__a" href="${esc(link(p))}" target="_blank" rel="noopener"><span class="row__dot" aria-hidden="true"></span><span class="row__title">${hl(p.title,S.q)}</span><span class="row__meta"><span class="row__cat">${icon(c.icon)}${esc(p.cat)}</span><span class="row__by">${hl(p.author,S.q)}</span><span class="row__date">${esc(p.date)}</span></span><span class="row__go" aria-hidden="true">${arrow}</span></a></li>`}
+
 let io=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08}):null;
 const reveal=()=>$$(".reveal:not(.in)").forEach((el,i)=>{if(!io)return el.classList.add("in");el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
 
 function render(){const nq=norm(S.q);
 const L=POSTS.filter(p=>S.cat==="all"||p.cat===S.cat).filter(p=>!nq||norm([p.title,p.author,p.cat,CATS[p.cat].label].join(" ")).includes(nq)).sort((a,b)=>S.sort==="new"?b.iso.localeCompare(a.iso):a.iso.localeCompare(b.iso));
-$("#grid").innerHTML=L.map(card).join("");$("#empty").hidden=L.length>0;
+const lv=S.view==="list";$("#grid").hidden=lv;$("#list").hidden=!lv;
+$("#grid").innerHTML=lv?"":L.map(card).join("");$("#list").innerHTML=lv?L.map(row).join(""):"";$("#empty").hidden=L.length>0;
 const F=!!(S.q||S.cat!=="all");
 $("#count").textContent=F?(L.length?`${lbl(L.length)} من أصل ${ar(POSTS.length)}`:"لا توجد نتائج"):lbl(POSTS.length);
 reveal()}
@@ -300,6 +333,12 @@ $("#reset").onclick=reset;$$("[data-reset]").forEach(b=>b.onclick=reset);
 const tb=$(".topbar"),fab=$(".fab");
 addEventListener("scroll",()=>{tb.classList.toggle("is-scrolled",scrollY>8);fab.classList.toggle("on",scrollY>600)},{passive:true});
 $$("[data-top]").forEach(b=>b.onclick=()=>scrollTo({top:0,behavior:RM?"auto":"smooth"}));
+
+/* تبديل العرض: بطاقات / قائمة (يُحفظ اختيار الزائر في متصفحه) */
+const readView=()=>{try{const v=localStorage.getItem(VK);return v==="list"||v==="cards"?v:DEFAULT_VIEW}catch(e){return DEFAULT_VIEW}};
+function setView(v,save){S.view=v;$$(".seg__b").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));if(save){try{localStorage.setItem(VK,v)}catch(e){}}}
+$$(".seg__b").forEach(b=>b.onclick=()=>{const v=b.dataset.view;if(v===S.view)return;setView(v,true);render();const l=$("#list");l.classList.remove("is-new");if(v==="list"){void l.offsetWidth;l.classList.add("is-new")}});
+setView(readView(),false);
 render();
 })();
 </script>
